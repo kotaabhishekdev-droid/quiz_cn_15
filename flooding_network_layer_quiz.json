@@ -1,0 +1,249 @@
+{
+  "quiz": {
+    "title": "Computer Networks - Flooding in Network Layer",
+    "topic": "Flooding in Network Layer",
+    "totalQuestions": 20,
+    "questions": [
+      {
+        "id": 1,
+        "question": "What is flooding in the Network layer?",
+        "options": [
+          "A routing technique in which a packet is forwarded through all eligible outgoing links",
+          "A technique that sends packets only to the shortest neighbor",
+          "A method of encrypting routing tables",
+          "A technique used only for error correction"
+        ],
+        "answer": 0,
+        "explanation": "Flooding forwards copies of a packet on all eligible outgoing links except, typically, the link on which the packet arrived."
+      },
+      {
+        "id": 2,
+        "question": "What is the main characteristic of flooding?",
+        "options": [
+          "Every incoming packet is sent out on every outgoing link, subject to restrictions",
+          "Only one fixed route is used",
+          "Packets are always sent to the nearest router",
+          "Packets are never duplicated"
+        ],
+        "answer": 0,
+        "explanation": "The defining feature of flooding is that routers forward packet copies over multiple outgoing links."
+      },
+      {
+        "id": 3,
+        "question": "What is a major disadvantage of flooding?",
+        "options": [
+          "It can create a large number of duplicate packets",
+          "It cannot reach any destination",
+          "It requires no bandwidth",
+          "It always causes packets to be lost"
+        ],
+        "answer": 0,
+        "explanation": "Flooding can generate many duplicate packets, consuming bandwidth and router resources."
+      },
+      {
+        "id": 4,
+        "question": "Why can flooding cause excessive network traffic?",
+        "options": [
+          "Each router may create multiple copies of the same packet",
+          "Routers delete every packet immediately",
+          "Only one packet is ever transmitted",
+          "Flooding compresses packets too much"
+        ],
+        "answer": 0,
+        "explanation": "Each forwarding router can replicate a packet across several outgoing links, causing rapid growth in the number of copies."
+      },
+      {
+        "id": 5,
+        "question": "Which mechanism can be used to prevent a flooded packet from circulating indefinitely?",
+        "options": [
+          "Hop count",
+          "Increasing packet size",
+          "Removing sequence numbers",
+          "Disabling all routers"
+        ],
+        "answer": 0,
+        "explanation": "A hop count or time-to-live limit can cause a packet to be discarded after it has traveled a specified number of hops."
+      },
+      {
+        "id": 6,
+        "question": "What is the purpose of a sequence number in controlled flooding?",
+        "options": [
+          "Help routers recognize and discard duplicate packets",
+          "Determine the physical cable length",
+          "Encrypt the packet payload",
+          "Assign a new IP address"
+        ],
+        "answer": 0,
+        "explanation": "A sequence number can identify a particular packet so a router can avoid forwarding the same packet more than once."
+      },
+      {
+        "id": 7,
+        "question": "In basic flooding, which outgoing link is normally excluded when forwarding a packet?",
+        "options": [
+          "The link on which the packet arrived",
+          "The link with the highest bandwidth",
+          "The link with the lowest cost",
+          "Every link to the destination"
+        ],
+        "answer": 0,
+        "explanation": "A router normally does not send a packet back on the same link from which it arrived, which reduces immediate duplication."
+      },
+      {
+        "id": 8,
+        "question": "What is controlled flooding?",
+        "options": [
+          "Flooding with mechanisms that limit unnecessary duplicates or packet propagation",
+          "Flooding without any routing information at all",
+          "A method that sends only one packet to the destination",
+          "A method used exclusively for encryption"
+        ],
+        "answer": 0,
+        "explanation": "Controlled flooding adds rules such as hop limits, sequence numbers, or selective forwarding to reduce unnecessary traffic."
+      },
+      {
+        "id": 9,
+        "question": "Which property makes flooding useful for certain network applications?",
+        "options": [
+          "It can deliver a packet through many possible paths and does not require a complete routing table",
+          "It always uses the minimum bandwidth",
+          "It requires every route to be known in advance",
+          "It guarantees zero duplicate packets"
+        ],
+        "answer": 0,
+        "explanation": "Flooding can work even when routing information is limited because packets are propagated along many paths."
+      },
+      {
+        "id": 10,
+        "question": "Why can flooding be highly reliable in a network with redundant paths?",
+        "options": [
+          "A packet can travel along multiple paths, increasing the chance that at least one copy reaches the destination",
+          "It removes all links from the network",
+          "It prevents packets from reaching the destination",
+          "It uses only one physical path"
+        ],
+        "answer": 0,
+        "explanation": "Multiple copies traveling through different paths can allow a packet to reach the destination even if some links fail."
+      },
+      {
+        "id": 11,
+        "question": "Which type of network situation can make flooding useful?",
+        "options": [
+          "Rapid dissemination of information in networks where reliability is important",
+          "A network where bandwidth is extremely limited and duplication is unacceptable",
+          "A system that can transmit only one packet in its lifetime",
+          "A network with no communication links"
+        ],
+        "answer": 0,
+        "explanation": "Flooding can be useful for information dissemination and situations where reaching nodes through redundant paths is valuable."
+      },
+      {
+        "id": 12,
+        "question": "What happens if a flooded packet has no limit on how long it can propagate in a network containing cycles?",
+        "options": [
+          "Packets may circulate indefinitely and consume network resources",
+          "The packet is automatically delivered once",
+          "The packet becomes encrypted",
+          "The packet is guaranteed to follow the shortest path"
+        ],
+        "answer": 0,
+        "explanation": "Without a propagation limit or duplicate-detection mechanism, packets can continue circulating through network cycles."
+      },
+      {
+        "id": 13,
+        "question": "Which metric can be used as a limit on the number of routers a flooded packet may pass through?",
+        "options": [
+          "Hop count",
+          "MAC address",
+          "Port number",
+          "Frame size"
+        ],
+        "answer": 0,
+        "explanation": "Hop count records the number of hops a packet can make and can be used to limit its lifetime."
+      },
+      {
+        "id": 14,
+        "question": "How does flooding differ from shortest-path routing?",
+        "options": [
+          "Flooding explores multiple paths by forwarding copies, while shortest-path routing selects a path based on a cost metric",
+          "Flooding always selects one shortest path",
+          "Shortest-path routing sends packets on every outgoing link",
+          "There is no difference"
+        ],
+        "answer": 0,
+        "explanation": "Flooding deliberately propagates copies through multiple paths, whereas shortest-path routing selects routes according to a metric."
+      },
+      {
+        "id": 15,
+        "question": "What is one important cost of flooding at each router?",
+        "options": [
+          "Additional processing, memory, and bandwidth may be required for duplicate packets",
+          "No resources are required",
+          "Only the destination uses resources",
+          "It eliminates all routing overhead"
+        ],
+        "answer": 0,
+        "explanation": "Flooding can require routers to process, buffer, and transmit many copies of the same packet."
+      },
+      {
+        "id": 16,
+        "question": "Which technique can reduce the number of links used during flooding by allowing only selected outgoing links?",
+        "options": [
+          "Selective flooding",
+          "Unrestricted flooding",
+          "Stop-and-Wait",
+          "CRC"
+        ],
+        "answer": 0,
+        "explanation": "Selective flooding restricts forwarding to selected links, such as links that are likely to lead toward the destination."
+      },
+      {
+        "id": 17,
+        "question": "In selective flooding, what information can help a router choose which outgoing links to use?",
+        "options": [
+          "Routing or direction information about the destination",
+          "The user's keyboard layout",
+          "The screen resolution",
+          "The file extension"
+        ],
+        "answer": 0,
+        "explanation": "Routing information can help restrict flooding to links that are more likely to lead toward the destination."
+      },
+      {
+        "id": 18,
+        "question": "Which application can use a flooding-like approach to distribute information to many nodes?",
+        "options": [
+          "Broadcasting or dissemination of routing information",
+          "Point-to-point file storage only",
+          "Local keyboard input",
+          "CPU scheduling"
+        ],
+        "answer": 0,
+        "explanation": "Flooding-like techniques are useful for distributing information to many nodes, including some routing information dissemination mechanisms."
+      },
+      {
+        "id": 19,
+        "question": "What is the main trade-off of flooding?",
+        "options": [
+          "High robustness and simplicity at the cost of duplicate traffic and resource consumption",
+          "Low reliability and high complexity only",
+          "No redundancy and no traffic",
+          "Maximum efficiency with no overhead"
+        ],
+        "answer": 0,
+        "explanation": "Flooding is simple and robust because it uses multiple paths, but this comes with significant bandwidth and processing overhead."
+      },
+      {
+        "id": 20,
+        "question": "Which statement best summarizes flooding in the Network layer?",
+        "options": [
+          "It forwards packet copies over multiple outgoing paths and can be reliable but inefficient unless controlled",
+          "It always calculates the single shortest path before transmission",
+          "It is an error-detection algorithm used by the Data Link layer",
+          "It prevents packets from being duplicated in every situation"
+        ],
+        "answer": 0,
+        "explanation": "Flooding provides a simple, robust forwarding strategy by using multiple paths, but controls such as hop counts and sequence numbers are important for limiting overhead."
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flooding in Network Layer Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#1f2937}
+.container{width:min(900px,94%);margin:40px auto}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+h1{margin:0 0 8px;font-size:28px}.subtitle{color:#6b7280;margin-bottom:22px}
+.progress{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:18px 0 28px}
+.progress-bar{height:100%;width:0;background:#2563eb;transition:.3s}
+.question-number{font-weight:bold;color:#2563eb;margin-bottom:10px}
+.question{font-size:21px;line-height:1.5;margin-bottom:22px;font-weight:600}
+.option{display:block;width:100%;text-align:left;padding:15px 17px;margin:12px 0;border:2px solid #e5e7eb;border-radius:10px;background:#fff;cursor:pointer;font-size:16px}
+.option:hover:not(:disabled){border-color:#2563eb;background:#eff6ff}
+.option.correct{border-color:#16a34a;background:#dcfce7}
+.option.wrong{border-color:#dc2626;background:#fee2e2}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:18px;padding:14px;border-radius:10px;background:#f3f4f6;line-height:1.5}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.nav,.restart{border:0;border-radius:9px;padding:12px 22px;font-size:15px;cursor:pointer;background:#2563eb;color:#fff}
+.nav:disabled{opacity:.45;cursor:not-allowed}
+.result{display:none;text-align:center}.score{font-size:52px;font-weight:bold;color:#2563eb;margin:20px 0}
+.restart{padding:13px 25px;font-size:16px}.error{color:#dc2626}
+@media(max-width:600px){.container{margin:20px auto}.card{padding:20px}h1{font-size:23px}.question{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card" id="quizCard">
+<h1 id="title">Loading Quiz...</h1>
+<div class="subtitle" id="topic"></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<div id="quiz"></div>
+<div class="actions">
+<button class="nav" id="prevBtn" onclick="previousQuestion()">Previous</button>
+<button class="nav" id="nextBtn" onclick="nextQuestion()">Next</button>
+</div>
+</div>
+<div class="card result" id="resultCard">
+<h1>Quiz Completed!</h1>
+<div class="score" id="score"></div>
+<p id="resultText"></p>
+<button class="restart" onclick="restartQuiz()">Restart Quiz</button>
+</div>
+</div>
+<script>
+let quizData,currentQuestion=0,score=0,answered=false;
+async function loadQuiz(){
+try{
+const response=await fetch("flooding_network_layer_quiz.json");
+if(!response.ok)throw new Error();
+const data=await response.json();
+quizData=data.quiz;
+document.getElementById("title").textContent=quizData.title;
+document.getElementById("topic").textContent=quizData.topic+" — "+quizData.totalQuestions+" MCQs";
+loadQuestion();
+}catch(e){
+document.getElementById("quiz").innerHTML='<p class="error">Unable to load flooding_network_layer_quiz.json. Keep both files in the same folder.</p>';
+}}
+function safe(text){return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function loadQuestion(){
+const q=quizData.questions[currentQuestion];answered=false;
+document.getElementById("quiz").innerHTML=`
+<div class="question-number">Question ${currentQuestion+1} of ${quizData.totalQuestions}</div>
+<div class="question">${safe(q.question)}</div>
+<div id="options">${q.options.map((o,i)=>`
+<button class="option" onclick="selectAnswer(${i})"><strong>${String.fromCharCode(65+i)}.</strong> ${safe(o)}</button>`).join("")}</div>
+<div class="feedback" id="feedback"></div>`;
+updateControls();
+}
+function selectAnswer(selected){
+if(answered)return;answered=true;
+const q=quizData.questions[currentQuestion],buttons=document.querySelectorAll(".option"),feedback=document.getElementById("feedback");
+buttons.forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===selected&&selected!==q.answer)b.classList.add("wrong");});
+if(selected===q.answer){score++;feedback.innerHTML="<strong>Correct!</strong> "+safe(q.explanation);}
+else{feedback.innerHTML="<strong>Incorrect.</strong> Correct answer: "+safe(q.options[q.answer])+"<br>"+safe(q.explanation);}
+feedback.style.display="block";
+}
+function nextQuestion(){if(!answered)return;if(currentQuestion<quizData.totalQuestions-1){currentQuestion++;loadQuestion();}else showResult();}
+function previousQuestion(){if(currentQuestion>0){currentQuestion--;loadQuestion();}}
+function updateControls(){
+document.getElementById("prevBtn").disabled=currentQuestion===0;
+document.getElementById("nextBtn").textContent=currentQuestion===quizData.totalQuestions-1?"Finish Quiz":"Next";
+document.getElementById("progressBar").style.width=((currentQuestion+1)/quizData.totalQuestions*100)+"%";
+}
+function showResult(){
+document.getElementById("quizCard").style.display="none";
+document.getElementById("resultCard").style.display="block";
+const pct=Math.round(score/quizData.totalQuestions*100);
+document.getElementById("score").textContent=score+" / "+quizData.totalQuestions;
+const msg=pct>=90?"Excellent! Strong knowledge of flooding.":pct>=75?"Very good! You are nearly exam ready.":pct>=50?"Good attempt. Revise controlled flooding, hop count, and sequence numbers.":"Keep practicing flooding and its advantages and disadvantages.";
+document.getElementById("resultText").textContent=pct+"% — "+msg;
+}
+function restartQuiz(){currentQuestion=0;score=0;answered=false;document.getElementById("quizCard").style.display="block";document.getElementById("resultCard").style.display="none";loadQuestion();}
+loadQuiz();
+</script>
+</body>
+</html>
